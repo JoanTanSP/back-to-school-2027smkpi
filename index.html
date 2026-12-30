@@ -1,0 +1,279 @@
+<!DOCTYPE html>
+<html lang="ms">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Pemberatan Tugas Guru 2027</title>
+<style>
+:root{--bg:#f3f5fb;--card:#fff;--ink:#1d2433;--mut:#6b7488;--line:#e3e7f1;--pri:#3b5bdb;
+--c1:#3b5bdb;--c2:#0ca678;--c3:#f08c00;--c4:#d6336c;--c5:#7048e8;--c6:#1098ad}
+*{box-sizing:border-box}
+body{margin:0;font-family:system-ui,Segoe UI,Roboto,sans-serif;background:var(--bg);color:var(--ink)}
+header{background:linear-gradient(120deg,#2b3a8c,#3b5bdb);color:#fff;padding:18px 24px}
+header h1{margin:0;font-size:22px} header p{margin:4px 0 0;opacity:.85;font-size:13px}
+.tabs{display:flex;gap:6px;padding:12px 24px 0}
+.tabs button{border:0;background:#dfe4f5;padding:9px 18px;border-radius:10px 10px 0 0;font-weight:600;cursor:pointer;color:#44507a}
+.tabs button.on{background:var(--card);color:var(--pri)}
+main{padding:0 24px 40px;max-width:1250px;margin:auto}
+.panel{background:var(--card);border-radius:0 14px 14px 14px;padding:20px;box-shadow:0 2px 10px #0001}
+select,input{font:inherit;padding:10px 12px;border:1px solid var(--line);border-radius:10px;background:#fff;min-width:0}
+select:focus,input:focus{outline:2px solid #3b5bdb55}
+label{font-size:12px;font-weight:700;color:var(--mut);text-transform:uppercase;letter-spacing:.04em;display:block;margin-bottom:5px}
+.pick{display:grid;grid-template-columns:1fr;gap:6px}
+#teacher{font-size:17px;font-weight:600;padding:13px;width:100%;border:2px solid var(--pri)}
+.add{display:grid;grid-template-columns:1fr 1.3fr 1.3fr auto;gap:12px;align-items:end;margin-top:18px;padding:16px;background:#f7f8fd;border-radius:12px;border:1px dashed #c6cdea}
+.add .pt{display:flex;align-items:center;gap:8px}
+.badge{display:inline-block;min-width:34px;text-align:center;padding:3px 9px;border-radius:99px;background:var(--pri);color:#fff;font-weight:700}
+.btn{background:var(--pri);color:#fff;border:0;padding:11px 20px;border-radius:10px;font-weight:700;cursor:pointer}
+.btn:hover{filter:brightness(1.1)} .btn.g{background:#e9ecf7;color:#44507a} .btn.r{background:#fff0f3;color:#c2255c}
+.btn:disabled{opacity:.4;cursor:not-allowed}
+.summary{display:grid;grid-template-columns:230px 1fr;gap:18px;margin-top:22px}
+.total{background:linear-gradient(135deg,#3b5bdb,#5f3dc4);color:#fff;border-radius:14px;padding:18px;text-align:center}
+.total .n{font-size:58px;font-weight:800;line-height:1} .total small{opacity:.85}
+.lvl{margin-top:10px;display:inline-block;padding:4px 12px;border-radius:99px;background:#fff3;font-weight:700;font-size:13px}
+.bar{display:flex;height:26px;border-radius:8px;overflow:hidden;background:#eceff8;margin:6px 0 10px}
+.bar div{display:flex;align-items:center;justify-content:center;color:#fff;font-size:12px;font-weight:700;transition:width .3s}
+.legend{display:flex;flex-wrap:wrap;gap:12px;font-size:13px}
+.dot{width:10px;height:10px;border-radius:50%;display:inline-block;margin-right:5px}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(360px,1fr));gap:14px;margin-top:20px}
+.bd{border:1px solid var(--line);border-radius:14px;overflow:hidden;background:#fff}
+.bd h3{margin:0;padding:11px 14px;color:#fff;display:flex;justify-content:space-between;align-items:center;font-size:15px}
+.bd h3 span{background:#fff3;border-radius:99px;padding:2px 12px}
+.bd ul{list-style:none;margin:0;padding:0;min-height:44px}
+.bd li{display:flex;align-items:center;gap:8px;padding:9px 14px;border-top:1px solid var(--line);font-size:14px}
+.bd li:first-child{border-top:0} .bd li .t{flex:1} .bd li .t small{display:block;color:var(--mut)}
+.bd li b{color:var(--ink)} .x{border:0;background:none;color:#c2255c;cursor:pointer;font-size:18px}
+.empty{color:#a0a8bd;padding:12px 14px;font-size:13px;font-style:italic}
+table{width:100%;border-collapse:collapse;font-size:14px}
+th,td{padding:8px 10px;border-bottom:1px solid var(--line);text-align:center}
+th{background:#f1f3fb;position:sticky;top:0;cursor:pointer;font-size:12px;text-transform:uppercase;color:var(--mut)}
+td:nth-child(2){text-align:left} tr:hover td{background:#f7f8fd}
+.tools{display:flex;gap:10px;flex-wrap:wrap;margin-bottom:14px;align-items:center}
+.wrap{max-height:70vh;overflow:auto;border:1px solid var(--line);border-radius:10px}
+.mini{height:8px;background:#eceff8;border-radius:5px;min-width:80px}.mini i{display:block;height:100%;border-radius:5px;background:var(--pri)}
+.stats{display:flex;gap:12px;margin-bottom:14px;flex-wrap:wrap}.stat{background:#f1f3fb;border-radius:10px;padding:10px 16px}.stat b{font-size:20px;display:block}
+.hint{color:var(--mut);font-size:13px;margin:8px 0 0}
+@media(max-width:800px){.add,.summary{grid-template-columns:1fr}}
+@media print{.tabs,.add,.x,#teacher+p,header p{display:none}}
+</style>
+</head>
+<body>
+<header><h1>📋 Pemberatan Tugas Guru 2027</h1><p>Pilih nama guru → pilih tugas → mata (point) dikira automatik mengikut bidang.</p></header>
+<div class="tabs"><button id="t1" class="on">Tugasan Guru</button><button id="t2">Ringkasan Semua Guru</button><button id="t3">Senarai Item &amp; Point</button></div>
+<main>
+<section class="panel" id="v1">
+  <div class="pick"><label for="teacher">Nama Guru</label><select id="teacher"></select></div>
+  <div class="add">
+    <div><label>Bidang</label><select id="bidang"></select></div>
+    <div><label>Jawatan / Peranan</label><select id="jawatan"></select></div>
+    <div><label>Keterangan Tugas</label><select id="ket"></select></div>
+    <div class="pt"><span class="badge" id="pt">0</span><button class="btn" id="addBtn">+ Tambah</button></div>
+  </div>
+  <p class="hint">Point diambil automatik daripada jawatan yang dipilih. Data disimpan dalam pelayar ini.</p>
+  <div class="summary">
+    <div class="total"><small>JUMLAH PEMBERATAN</small><div class="n" id="tot">0</div><small>mata</small><br><span class="lvl" id="lvl"></span></div>
+    <div><label>Pecahan mengikut bidang</label><div class="bar" id="bar"></div><div class="legend" id="legend"></div>
+      <div style="margin-top:10px"><button class="btn r" id="clr">Kosongkan tugas guru ini</button></div></div>
+  </div>
+  <div class="grid" id="grid"></div>
+</section>
+<section class="panel" id="v2" hidden>
+  <div class="stats" id="stats"></div>
+  <div class="tools"><input id="q" placeholder="Cari nama guru…" style="flex:1;min-width:200px"><button class="btn g" id="csv">⬇ Eksport CSV</button><button class="btn g" id="rst">Reset semua data</button></div>
+  <div class="wrap"><table><thead id="th"></thead><tbody id="tb"></tbody></table></div>
+</section>
+<section class="panel" id="v3" hidden><div class="grid" id="ref"></div></section>
+</main>
+<script>
+const GURU=`AHMAD IMRAN BIN AHMAD HAFIDZ
+AHMAD TAUFIQ BIN CHE AWANG
+AIN MAISARAH BINTI ABDUL RAHIM
+AISYAH BINTI NORDIN
+AISYAH BINTI SHAMSUL YUSLI
+ANIS SAFINAR BINTI MOHD KASA
+BAVANI A/P RAJENDRAN
+ELAWATI BINTI MANSOR
+ELISHNORAZMALIZA BINTI RAJEMI
+FARAH IZZATI BINTI MOHD SAUFI
+FARHAAN BIN NASIR
+FIRDAUS BIN SUUDI
+HANEEZA BINTI HAMZAH
+IM SHYU RRIZ TZAR BINTI ISMAIL
+INSYIRAH BINTI JAMALUDDIN
+JOHAN MAHUDI BIN SELAMAT
+KHAIRULN NISAK BINTI NOORHASRIN
+M. AMIRUL FADHIL RUSHDAN BIN ARIF RAHIMI
+MAJIDAH BINTI CHE OMAR
+MARZIRA BINTI MOHD NOR
+MASRINI BINTI MOHD NOR
+MASTURA BINTI ROBANI @ MA’AROF
+MIZA AMANI BINTI MOHAMAD NORDIN
+MOHAMAD KHAIRUL HAPIZOL BIN ISMAIL
+MOHAMMAD NAJMUDDIN BIN NORDIN
+MOHD HAFIZUL ASHRAF BIN ZAWAWI
+MOHD KHAIRUL MUSTAQIM BIN MOHD ANUAR
+MOHD SHAHRUL BIN ABD LATIF
+MUHAMAD KHAIDER BIN BUSTAMI
+MUHAMAD RAIHAN BIN BAHARUDDIN
+MUHAMMAD NABIL NAJMIE BIN MUHAMAD HASBULLAH
+MUHAMMAD SHAFIQ BURHAN BIN ABD RAHIM
+MULIATI BINTI AHMAD TERMIZI
+MUNZIR AMNAN BIN NORDIN
+NARA NADIAH BINTI DAUD
+NOORAZRINA BINTI ZAINAL MUKHTAR
+NOR AIN BINTI MOHD ADNAN
+NOR FADZILAH BINTI SHARIFF
+NOR FATHIHAH BINTI HAMZAH
+NOR SALSABILA BINTI JUSOH@ ABD RAHMAN
+NOR SYARAFINA BINTI MAT KAZI
+NORADILLA BINTI MOHAMAD EKHSAN
+NORAINI BINTI MOHAMAD SAM
+NORIZAN BINTI MOHAMED SERDARI
+NORMAZIANA BINTI MOHAMAD SALLEH
+NORSILAWATI BINTI RAZALI
+NORUL HANA BINTI NINGGAL
+NUR AFIZA BINTI HAROM
+NUR ATHIRAH BINTI CHE’ZAMBELI
+NUR DINIE AFIQAH BINTI MOHD MARJAN
+NUR FADHLIN BINTI NOR ALIAS
+NUR FAHIZAH BINTI ABD GHANI
+NUR FATIHAH BINTI HASSAN
+NUR FATIN AZEEMA BINTI CHE AZMI
+NUR HANIZA NATASHA BINTI HISHAMUDDIN
+NUR IDAYU BINTI ISHAK
+NUR NAZIRA BINTI ARZEHAR
+NUR SYAHIDAH BINTI MD ZUKERY
+NURFARHA NAJWA BINTI SAIFUL BAHRIN
+NURNUHA NAJWA BINTI SHAFIE
+NURUL AIN AQILAH BINTI ZULFIKLI
+NURUL FARHANA BINTI ROSLAN
+NURUL HAKIIMAH KHAIRANI BINTI AHMAD
+NURUL KHAIRIYAH BINTI HARIS FADZILAH
+NURUL NISA BINTI ABDUL GHANI GANESAN
+NURUL SYAMIL BINTI MOHD YUSOF
+NURYANI BINTI YAHYA
+NURZAHIDA BINTI MURGANI
+PUNITHAMALAR A/P MUNSAMI
+QAZNATASHA ARFIFFY BINTI ROPI’E
+RASIDAH BINTI HARUN
+RASYIDAH BINTI RASMAN
+RINA SHAZWANEE BINTI ABDUL AZIZ
+ROS ASHAKIRAH BINTI CHE ISMAIL
+ROSILAWATI BINTI IBRAHIM
+RUBITA ENI BINTI MURAD
+SAHAMIRUHAFIS BIN AMIRUDDIN
+SAHERAN BINTI IBRAHIM
+SARIPAH BINTI KANAFI
+SHARIFAH NORFAZLINA BINTI SAYED ABDULLAH
+SITI AMIRAH BINTI MOHD NOH
+SITI ASMAH BINTI ABDULLAH
+SITI HAIRANI BINTI ZUKIFLI
+SITI NABILAH BINTI RAMZI
+SITI NOR NADHIRAH BINTI JOHARI
+SITI NORSYAHIDA BINTI YAHYA
+SITI NURFATIMAH BINTI RAZALI
+SITI SAKINAH BINTI HUSSAIN
+SUHAIDA BINTI ABDUL RHAPAR
+SYAHIRAH ATHIRAH BINTI KAMILAN
+TAN SEE PENG
+WAN AHMAD LUQMAN BIN WAN JUHARI
+WAN MARDHIAH BINTI WAH AHMAD
+WIDAYU BINTI SALIMI`.split('\n');
+
+// Data daripada PEMBERATAN TUGAS 2027 - SENARAI ITEM. Jawatan: [nama, point]
+const B=[
+{id:'ptb1',n:'Pentadbiran – Kelas',c:'#3b5bdb',
+ j:[['GURU KELAS',5],['PENYELARAS',4]],
+ k:['TING 1','TING 2','TING 3','TING 4','TING 5']},
+{id:'ptb2',n:'Pentadbiran',c:'#7048e8',
+ j:[['SU INDUK',5],['SU DATA',5],['PENGERUSI',3],['SU J/K',3],['PEN. SU J/K',2],['NAIB PENGERUSI',2],['BENDAHARI',3],['AJK',1],['ML',3],['PEN BENDAHARI',1],['PENYELARAS',5],['PEGAWAI ASET',5]],
+ k:['BUKU PENGURUSAN & TAKWIM','PROTOKOL','PENGURUSAN & PENTADBIRAN','TINDAKAN TATATERTIB','SEKOLAH AMANAH','PENGANTARABANGSAAN','PBPPP','SKPM KUALITI @ SEKOLAH','PIBG','KEWANGAN','ASET','PEMBANGUNAN FIZIKAL SEKOLAH','DATA','ICT','MESYUARAT / SESI INFO','KT/ AMALAN TERBAIK','PPGB','LADAP','BAGUS','KEMASUKAN T1','PEMILIHAN T4','PERMUAFAKATAN/BENCANA','PPKI','KEBERSIHAN/KECERIAAN','MEDIA','SURAU','PENDIGITALAN/DELIMa','DATARAN BERBUMBUNG','TS25']},
+{id:'kur',n:'Kurikulum',c:'#0ca678',
+ j:[['SU J/K @ UNIT',3],['SU INDUK',5],['PEN.SU J/K',2],['KP',5],['GURU MEDIA',5],['AJK',1],['PENYELARAS',5],['PEN.KP',2]],
+ k:['INDUK KURIKULUM','JADUAL/RELIEF','PSS','JK PENILAIAN, PENTAKSIRAN, PEPERIKSAAN','BESTARI/MMI','INDUK PSS','PBD PAGI','PBD PETANG','NILAM','MBMMBI','INTERVENSI 3M','HIP','ICT','PBL/INOVASI','STEM','PTRS','PAK 21','KAJIAN TINDAKAN','BAHASA MELAYU','BAHASA INGGERIS','BAHASA ARAB','SAINS','MATEMATIK','FIZIK','KIMIA','BIOLOGI','MATEMATIK TAMBAHAN','RBT','PERAKAUNAN','PERNIAGAAN','SEJARAH','PENDIDIKAN ISLAM','GEOGRAFI','PEND SENI VISUAL','PEND MORAL','PEND MUZIK','PJPK','TASAWUR ISLAM','ASK','PEND SYARIAH ISLAMIYAH','PEND AL-QURAN & ASSUNNAH','KKQ','PSIKOMETRIK','PAJKS','SEGAK','KMR','TEKNOLOGI & DIGITAL']},
+{id:'hem',n:'Hal Ehwal Murid',c:'#f08c00',
+ j:[['SU INDUK',5],['PENYELARAS',4],['SU J/K',3],['PEN.SU J/K',2],['AJK',1],['KGD',4]],
+ k:['HEM','LEM.DISIPLIN','DISIPLIN','UBK','PPDa/SLAD','PENYAYANG','SPBT','KANTIN','BIASISWA/KEBAJIKAN','PENYELARAS TING','KECERIAAN','PENDAFTARAN/KELUAR MASUK','KESELAMATAN','PROFIL MURID','KESIHATAN/RAWATAN','PERMUAFAKATAN','BADAN PENGAWAS']},
+{id:'koku',n:'Kokurikulum',c:'#d6336c',
+ j:[['SU INDUK',5],['PEN. SU INDUK',4],['SU SUKAN',4],['SU KOPERASI',4],['BENDAHARI KOPERASI',4],['PEN.SU SUKAN',3],['PENYELARAS',3],['SU JK',3],['PENGURUS BELIAN & STOK',3],['PENGURUS JUALAN & PROMOSI',3],['PEGAWAI TEKNIKAL KOKU',2],['PEN. SU JK',2],['KETUA GURU PENASIHAT',2],['PEN. GURU PENASIHAT',2],['TEKNIKAL SUKAN',2],['KETUA RUMAH',2],['PEN KETUA RUMAH',2],['BENDAHARI LESTARI',2],['AJK',1]],
+ k:['KOKURIKULUM','SUKAN','DATA KOKURIKULUM','PAJSK KOKURIKULUM','KOPERASI','LESTARI','MAJALAH','SVG','KELAB/PERSATUAN','BADAN BERUNIFORM','SUKAN & PERMAINAN','KELAB ELIT','KKQ']},
+{id:'ppki',n:'PPKI',c:'#1098ad',
+ j:[['SU INDUK',5],['PEN.SU',2],['KETUA',4],['P.KETUA',3],['PENYELARAS',5],['AJK',1],['SU JK',3]],
+ k:['KURIKULUM','PBD','JK PENILAIAN DAN PENTAKSIRAN','DATA PPKI','GURU DISIPLIN / PENGAWAS','JADUAL WAKTU/RELIEF','JK INKLUSIF']}
+];
+const KEY='pemberatan2027_v1';
+let S=JSON.parse(localStorage.getItem(KEY)||'{}'); // {guru:[{b,j,k,p}]}
+const $=id=>document.getElementById(id);
+const save=()=>localStorage.setItem(KEY,JSON.stringify(S));
+const tasks=g=>S[g]||[];
+const sum=(g,b)=>tasks(g).filter(t=>!b||t.b===b).reduce((a,t)=>a+t.p,0);
+const total=g=>sum(g);
+const level=n=>n===0?'Tiada tugas':n<=5?'Ringan':n<=10?'Sederhana':n<=15?'Berat':'Sangat berat';
+const esc=s=>s.replace(/&/g,'&amp;').replace(/</g,'&lt;');
+
+function init(){
+  $('teacher').innerHTML=GURU.map((g,i)=>`<option value="${i}">${i+1}. ${esc(g)}</option>`).join('');
+  $('bidang').innerHTML=B.map(b=>`<option value="${b.id}">${b.n}</option>`).join('');
+  fillJ();render();
+  $('teacher').onchange=render;
+  $('bidang').onchange=fillJ;
+  $('jawatan').onchange=fillPt;
+  $('addBtn').onclick=add;
+  $('clr').onclick=()=>{const g=cur();if(tasks(g).length&&confirm('Kosongkan semua tugas '+g+'?')){delete S[g];save();render()}};
+  ['t1','t2','t3'].forEach((t,i)=>$(t).onclick=()=>tab(i+1));
+  $('q').oninput=renderAll;
+  $('csv').onclick=csv;
+  $('rst').onclick=()=>{if(confirm('Padam SEMUA data tugasan?')){S={};save();render();renderAll()}};
+  renderRef();
+}
+const cur=()=>GURU[$('teacher').value];
+const bd=id=>B.find(b=>b.id===id);
+function fillJ(){const b=bd($('bidang').value);
+  $('jawatan').innerHTML=b.j.map((x,i)=>`<option value="${i}">${x[0]} (${x[1]} mata)</option>`).join('');
+  $('ket').innerHTML='<option value="">— (pilihan) —</option>'+b.k.map(x=>`<option>${esc(x)}</option>`).join('');
+  fillPt();}
+function fillPt(){const b=bd($('bidang').value);$('pt').textContent='+'+b.j[$('jawatan').value][1];}
+function add(){const g=cur(),b=bd($('bidang').value),j=b.j[$('jawatan').value],k=$('ket').value;
+  (S[g]=S[g]||[]).push({b:b.id,j:j[0],k,p:j[1]});save();render();}
+function tab(n){[1,2,3].forEach(i=>{$('v'+i).hidden=i!==n;$('t'+i).classList.toggle('on',i===n)});if(n===2)renderAll();}
+
+function render(){
+  const g=cur(),T=total(g);
+  $('tot').textContent=T;$('lvl').textContent=level(T);
+  $('bar').innerHTML=B.map(b=>{const s=sum(g,b.id);return s?`<div style="width:${s/T*100}%;background:${b.c}" title="${b.n}: ${s}">${s}</div>`:''}).join('');
+  $('legend').innerHTML=B.map(b=>`<span><i class="dot" style="background:${b.c}"></i>${b.n}: <b>${sum(g,b.id)}</b></span>`).join('');
+  $('grid').innerHTML=B.map(b=>{
+    const items=tasks(g).map((t,i)=>({...t,i})).filter(t=>t.b===b.id);
+    return `<div class="bd"><h3 style="background:${b.c}">${b.n}<span>${sum(g,b.id)} mata</span></h3><ul>`+
+    (items.length?items.map(t=>`<li><div class="t"><b>${t.j}</b>${t.k?`<small>${esc(t.k)}</small>`:''}</div><span class="badge" style="background:${b.c}">${t.p}</span><button class="x" title="Buang" onclick="del(${t.i})">×</button></li>`).join(''):'<div class="empty">Tiada tugas</div>')+'</ul></div>';
+  }).join('');
+}
+function del(i){const g=cur();S[g].splice(i,1);if(!S[g].length)delete S[g];save();render();}
+
+let sortK='total',sortD=-1;
+function renderAll(){
+  $('th').innerHTML='<tr><th data-k="no">#</th><th data-k="name">Nama Guru</th>'+B.map(b=>`<th data-k="${b.id}" style="color:${b.c}">${b.n}</th>`).join('')+'<th data-k="total">Jumlah</th><th>Beban</th></tr>';
+  document.querySelectorAll('#th th[data-k]').forEach(th=>th.onclick=()=>{const k=th.dataset.k;sortD=sortK===k?-sortD:-1;sortK=k;renderAll()});
+  const q=$('q').value.toLowerCase();
+  let rows=GURU.map((g,i)=>({no:i+1,name:g,total:total(g),...Object.fromEntries(B.map(b=>[b.id,sum(g,b.id)]))}));
+  const all=rows;
+  rows=rows.filter(r=>r.name.toLowerCase().includes(q));
+  rows.sort((a,b)=>sortK==='name'?sortD*a.name.localeCompare(b.name):sortD*(a[sortK]-b[sortK]));
+  const mx=Math.max(1,...all.map(r=>r.total)),assigned=all.filter(r=>r.total>0).length;
+  $('stats').innerHTML=`<div class="stat">Guru<b>${GURU.length}</b></div><div class="stat">Ada tugas<b>${assigned}</b></div><div class="stat">Purata mata<b>${(all.reduce((a,r)=>a+r.total,0)/GURU.length).toFixed(1)}</b></div><div class="stat">Tertinggi<b>${mx===1&&!assigned?0:mx}</b></div>`;
+  $('tb').innerHTML=rows.map(r=>`<tr><td>${r.no}</td><td><a href="#" onclick="go(${r.no-1});return false">${esc(r.name)}</a></td>`+B.map(b=>`<td>${r[b.id]||'–'}</td>`).join('')+`<td><b>${r.total}</b></td><td><div class="mini"><i style="width:${r.total/mx*100}%"></i></div><small>${level(r.total)}</small></td></tr>`).join('');
+}
+function go(i){$('teacher').value=i;tab(1);render();}
+function csv(){
+  const h=['Bil','Nama',...B.map(b=>b.n),'Jumlah','Butiran'];
+  const r=GURU.map((g,i)=>[i+1,g,...B.map(b=>sum(g,b.id)),total(g),tasks(g).map(t=>`${bd(t.b).n}: ${t.j}${t.k?' - '+t.k:''} (${t.p})`).join(' | ')]);
+  const s=[h,...r].map(a=>a.map(x=>`"${String(x).replace(/"/g,'""')}"`).join(',')).join('\n');
+  const a=document.createElement('a');a.href=URL.createObjectURL(new Blob(['\ufeff'+s],{type:'text/csv'}));a.download='pemberatan_tugas_2027.csv';a.click();
+}
+function renderRef(){
+  $('ref').innerHTML=B.map(b=>`<div class="bd"><h3 style="background:${b.c}">${b.n}<span>${b.j.length} jawatan</span></h3><ul>`+b.j.map(j=>`<li><span class="t">${j[0]}</span><span class="badge" style="background:${b.c}">${j[1]}</span></li>`).join('')+`</ul><div class="empty" style="border-top:1px solid var(--line)"><b>Keterangan:</b> ${b.k.map(esc).join(' · ')}</div></div>`).join('');
+}
+init();
+</script>
+</body>
+</html>
